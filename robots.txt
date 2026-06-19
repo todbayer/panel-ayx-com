@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://todbayer.github.io/panel-ayx-com/sitemap.xml

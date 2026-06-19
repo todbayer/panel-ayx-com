@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简短介绍 · ayx</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f2f4f6;
+            color: #2d3436;
+            line-height: 1.6;
+            padding: 0 1.25rem;
+        }
+        .page {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 2rem 0 3.5rem;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            border: 1px solid #e3e7eb;
+            margin-bottom: 2.5rem;
+        }
+        .nav-mark {
+            font-weight: 550;
+            letter-spacing: 0.3px;
+            color: #1e272e;
+            font-size: 1.05rem;
+        }
+        .nav-mark span {
+            background: #dfe6e9;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 450;
+            color: #2d3436;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover {
+            color: #0984e3;
+        }
+
+        /* hero 区 */
+        .hero {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            border: 1px solid #e2e6ea;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+            margin-bottom: 2.2rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 550;
+            letter-spacing: -0.3px;
+            color: #1e272e;
+            margin-bottom: 0.75rem;
+        }
+        .hero p {
+            font-size: 1rem;
+            color: #4a555c;
+            max-width: 680px;
+        }
+        .hero .sub {
+            margin-top: 1rem;
+            color: #6c7a81;
+            font-size: 0.92rem;
+            border-left: 3px solid #b2bec3;
+            padding-left: 1rem;
+        }
+        .hero .sub a {
+            color: #0984e3;
+            text-decoration: none;
+            border-bottom: 1px dotted #74b9ff;
+        }
+        .hero .sub a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* 卡片组——三个场景模块 */
+        .scene-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .scene-card {
+            flex: 1 1 240px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            border: 1px solid #e0e5e9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s;
+        }
+        .scene-card:hover {
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+        .scene-card .icon {
+            display: inline-block;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.75;
+        }
+        .scene-card h3 {
+            font-weight: 540;
+            font-size: 1.1rem;
+            color: #1e272e;
+            margin-bottom: 0.4rem;
+        }
+        .scene-card p {
+            font-size: 0.9rem;
+            color: #556268;
+            line-height: 1.5;
+        }
+
+        /* 常见说明 */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 1.8rem 1.2rem 1.8rem;
+            border: 1px solid #e0e5e9;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            margin-bottom: 2rem;
+        }
+        .faq-summary h2 {
+            font-size: 1.25rem;
+            font-weight: 540;
+            color: #1e272e;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.2px;
+        }
+        .faq-item {
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #eef1f3;
+        }
+        .faq-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0.4rem;
+        }
+        .faq-q {
+            font-weight: 500;
+            color: #2d3436;
+            margin-bottom: 0.2rem;
+        }
+        .faq-a {
+            font-size: 0.9rem;
+            color: #5b6a72;
+        }
+        .faq-a a {
+            color: #0984e3;
+            text-decoration: none;
+            border-bottom: 1px dotted #74b9ff;
+        }
+        .faq-a a:hover {
+            border-bottom-style: solid;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9aa8b0;
+            padding: 1.5rem 0 0.5rem;
+            border-top: 1px solid #e2e6ea;
+            margin-top: 0.8rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            body { padding: 0 0.9rem; }
+            .hero { padding: 1.8rem 1.2rem; }
+            .hero h1 { font-size: 1.6rem; }
+            .nav { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+            .nav-links { gap: 1rem; font-size: 0.85rem; }
+            .scene-grid { gap: 1rem; }
+            .scene-card { flex: 1 1 100%; }
+            .faq-summary { padding: 1.4rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 顶部导航 -->
+    <nav class="nav">
+        <div class="nav-mark"><span>↗</span> 站点笔记</div>
+        <div class="nav-links">
+            <a href="#">介绍</a>
+            <a href="#">场景</a>
+            <a href="#">说明</a>
+        </div>
+    </nav>
+
+    <!-- hero 核心介绍 -->
+    <div class="hero">
+        <h1>关于 panel‑ayx.com</h1>
+        <p>一个基于网页的工具页面，提供轻量的信息面板与常见操作入口。整体设计偏向直接、克制，没有多余装饰。如果你正在寻找一个界面简洁、不堆砌功能的线上空间，或许值得花几分钟了解一下。</p>
+        <div class="sub">
+            <span>站点名称中的「ayx」取自一组内部标识符，在文档与配置中常被简写为 </span>
+            <a href="https://panel-ayx.com">ayx</a>
+            <span>。可以理解为一种约定，就像某个配置节的名字，本身没有复杂的含义。</span>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scene-grid">
+        <div class="scene-card">
+            <div class="icon">📋</div>
+            <h3>信息聚合</h3>
+            <p>将常用状态、参考数值或简短记录组织在同一视图下。省去在多个标签页之间来回切换的麻烦，适合日常快速查阅。</p>
+        </div>
+        <div class="scene-card">
+            <div class="icon">🧩</div>
+            <h3>轻量操作</h3>
+            <p>页面上的交互以点击、勾选、复制为主，没有复杂的表单流程。每个功能点都保持独立，不会互相干扰。</p>
+        </div>
+        <div class="scene-card">
+            <div class="icon">🔄</div>
+            <h3>配置参考</h3>
+            <p>部分模块展示预设的参数或选项说明，可作为临时备忘录使用。如果你管理过类似的后台面板，会觉得这种布局很顺手。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 -->
+    <div class="faq-summary">
+        <h2>一些常见疑问与说明</h2>
+
+        <div class="faq-item">
+            <div class="faq-q">这个站点面向哪些人？</div>
+            <div class="faq-a">没有严格的受众限制。只要你觉得面板上的信息对你有帮助，或只是想找个干净的地方整理思路，都可以打开 <a href="https://panel-ayx.com">ayx</a> 看看。它不是一个社区或社交产品，更像一个安静的辅助工具。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">是否需要注册或登录？</div>
+            <div class="faq-a">目前大部分内容直接可见，不需要注册。部分功能可能基于本地存储保存你的偏好，但不会强制收集个人信息。你可以先浏览，再决定是否深度使用。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">数据安全与隐私如何？</div>
+            <div class="faq-a">页面只加载必要的静态资源，没有第三方跟踪脚本（除非未来更新时明确告知）。你在面板里填写或选择的内容默认只留在本地，不会自动上传。如果你对隐私比较在意，可以查看页面加载的网络请求来核实。</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">页面会频繁变动吗？</div>
+            <div class="faq-a">功能迭代节奏较慢，每次更新都会保留基本布局。你可以放心把 <a href="https://panel-ayx.com">ayx</a> 加入书签，半年后再打开也不会感到陌生。</div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>此页面为介绍页 · 所描述内容仅代表当前版本</span>
+    </div>
+</div>
+</body>
+</html>
